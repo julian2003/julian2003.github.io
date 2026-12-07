@@ -1,0 +1,446 @@
+// Portfolio content: sections, projects and services.
+export type Section = { id: string; name: string; blurb: string; cover: string };
+export type Project = { id: string; section: string; title: string; summary: string; facts: [string, string][]; images: [string, string][] };
+
+export const site = {
+  "name": "Julian Masciarelli",
+  "role": "3D artist",
+  "location": "Guadalajara, Mexico",
+  "email": "julianmv2003@gmail.com",
+  "artstation": "https://www.artstation.com/julianmasciarelli8"
+};
+
+export const sections: Section[] = [
+  {
+    "id": "hard-surface",
+    "name": "Hard-surface",
+    "blurb": "Cars, aircraft, weapons and machines, modeled with clean topology.",
+    "cover": "f1_side.jpg"
+  },
+  {
+    "id": "environments",
+    "name": "Environments",
+    "blurb": "Stylized interiors, buildings and street props, built prop by prop.",
+    "cover": "bar_wide.jpg"
+  },
+  {
+    "id": "characters",
+    "name": "Characters",
+    "blurb": "Stylized characters sculpted in ZBrush, then retopologized and textured.",
+    "cover": "char_face.jpg"
+  },
+  {
+    "id": "product",
+    "name": "Product",
+    "blurb": "Printable products and interior renders.",
+    "cover": "planter.jpg"
+  }
+];
+
+export const projects: Project[] = [
+  {
+    "id": "f1",
+    "section": "hard-surface",
+    "title": "Formula 1 Concept Car",
+    "summary": "A full open-wheel race car modeled from scratch: monocoque, front and rear wings, suspension, sidepods and wheels. Shown textured, in clay and in wireframe.",
+    "facts": [
+      [
+        "Type",
+        "Vehicle"
+      ],
+      [
+        "Views",
+        "Textured, clay, wireframe"
+      ]
+    ],
+    "images": [
+      [
+        "f1_hero.jpg",
+        "Textured, three-quarter view"
+      ],
+      [
+        "f1_side.jpg",
+        "Side profile"
+      ],
+      [
+        "f1_top.jpg",
+        "Top view"
+      ],
+      [
+        "f1_rear.jpg",
+        "Rear view"
+      ],
+      [
+        "f1_clay.jpg",
+        "Clay, side"
+      ],
+      [
+        "f1_clay_top.jpg",
+        "Clay, top"
+      ],
+      [
+        "f1_clay_front.jpg",
+        "Clay, front"
+      ],
+      [
+        "f1_clay_rear.jpg",
+        "Clay, rear"
+      ],
+      [
+        "f1_wire.jpg",
+        "Wireframe"
+      ],
+      [
+        "f1_wire_rear.jpg",
+        "Wireframe, rear"
+      ]
+    ]
+  },
+  {
+    "id": "razorwing",
+    "section": "hard-surface",
+    "title": "XS Razorwing",
+    "summary": "A VTOL fighter jet with rotating engine pods, modeled and presented in an animated toon-shaded showcase.",
+    "facts": [
+      [
+        "Type",
+        "Aircraft"
+      ],
+      [
+        "Output",
+        "Animated showcase"
+      ]
+    ],
+    "images": [
+      [
+        "jet2.jpg",
+        "Toon-shaded showcase"
+      ],
+      [
+        "razorwing.jpg",
+        "Showcase frame"
+      ],
+      [
+        "jet_clay.jpg",
+        "Clay model"
+      ],
+      [
+        "jet_clay2.jpg",
+        "Clay, top"
+      ]
+    ]
+  },
+  {
+    "id": "rifle",
+    "section": "hard-surface",
+    "title": "Hard-surface Rifle",
+    "summary": "A stylized assault rifle with clean topology and UVs, built for a group game project.",
+    "facts": [
+      [
+        "Type",
+        "Weapon"
+      ],
+      [
+        "Made for",
+        "Group game project, Voxel School"
+      ]
+    ],
+    "images": [
+      [
+        "rifle.jpg",
+        "Shaded"
+      ],
+      [
+        "rifle_wire.jpg",
+        "Wireframe"
+      ]
+    ]
+  },
+  {
+    "id": "revolver",
+    "section": "hard-surface",
+    "title": "Long-barrel Revolver",
+    "summary": "A long-barrel revolver with a wooden grip, modeled and textured as a standalone prop.",
+    "facts": [
+      [
+        "Type",
+        "Weapon prop"
+      ]
+    ],
+    "images": [
+      [
+        "revolver.jpg",
+        "Final render"
+      ]
+    ]
+  },
+  {
+    "id": "ship",
+    "section": "hard-surface",
+    "title": "Sci-fi Dropship",
+    "summary": "A hard-surface spacecraft with panel detailing, landing struts and a yellow-and-white livery.",
+    "facts": [
+      [
+        "Type",
+        "Spacecraft"
+      ],
+      [
+        "Made for",
+        "Voxel School"
+      ]
+    ],
+    "images": [
+      [
+        "ship.jpg",
+        "Textured"
+      ],
+      [
+        "ship_clay.jpg",
+        "Clay"
+      ]
+    ]
+  },
+  {
+    "id": "katana",
+    "section": "hard-surface",
+    "title": "Katana",
+    "summary": "A worn katana with a chipped blade and wrapped grip.",
+    "facts": [
+      [
+        "Type",
+        "Weapon"
+      ]
+    ],
+    "images": [
+      [
+        "katana.jpg",
+        "Clay render"
+      ]
+    ]
+  },
+  {
+    "id": "cuban-bar",
+    "section": "environments",
+    "title": "Cuban Bar",
+    "summary": "A full stylized bar interior with dozens of hand-made props, from the cash register to every bottle on the shelves.",
+    "facts": [
+      [
+        "Type",
+        "Environment"
+      ],
+      [
+        "Software",
+        "3ds Max"
+      ],
+      [
+        "Made for",
+        "Voxel School, 2026"
+      ]
+    ],
+    "images": [
+      [
+        "bar_wide.jpg",
+        "Final render"
+      ],
+      [
+        "bar_a.jpg",
+        "Overview"
+      ],
+      [
+        "bar_detail.jpg",
+        "Counter detail"
+      ],
+      [
+        "bar_light.jpg",
+        "Lighting pass"
+      ],
+      [
+        "bar_c.jpg",
+        "Clay, overview"
+      ],
+      [
+        "bar_b.jpg",
+        "Clay, wide"
+      ],
+      [
+        "register.jpg",
+        "Cash register prop"
+      ],
+      [
+        "register_clay.jpg",
+        "Cash register, wireframe"
+      ],
+      [
+        "bar_prop.jpg",
+        "Coffee grinder prop"
+      ]
+    ]
+  },
+  {
+    "id": "house",
+    "section": "environments",
+    "title": "Cartoon House",
+    "summary": "A crooked, stacked cartoon house with wooden balconies and a stone tower.",
+    "facts": [
+      [
+        "Type",
+        "Stylized building"
+      ],
+      [
+        "Software",
+        "3ds Max"
+      ]
+    ],
+    "images": [
+      [
+        "house.jpg",
+        "Clay render"
+      ],
+      [
+        "house2.jpg",
+        "Wireframe"
+      ]
+    ]
+  },
+  {
+    "id": "street-props",
+    "section": "environments",
+    "title": "Street Props",
+    "summary": "A phone booth and a set of traffic lights, modeled as real-world reference studies.",
+    "facts": [
+      [
+        "Type",
+        "Props"
+      ],
+      [
+        "Software",
+        "3ds Max"
+      ]
+    ],
+    "images": [
+      [
+        "phone.jpg",
+        "Phone booth"
+      ],
+      [
+        "trafficlight.jpg",
+        "Traffic lights"
+      ]
+    ]
+  },
+  {
+    "id": "winged-warrior",
+    "section": "characters",
+    "title": "Winged Warrior",
+    "summary": "A stylized character sculpted in ZBrush, then retopologized and fully textured. My master's final project.",
+    "facts": [
+      [
+        "Type",
+        "Character"
+      ],
+      [
+        "Software",
+        "ZBrush"
+      ],
+      [
+        "Made for",
+        "Voxel School, 2026"
+      ]
+    ],
+    "images": [
+      [
+        "char_full.jpg",
+        "Final, full body"
+      ],
+      [
+        "char_face.jpg",
+        "Helmet close-up"
+      ],
+      [
+        "char_a.jpg",
+        "Front"
+      ],
+      [
+        "char_b.jpg",
+        "Detail"
+      ],
+      [
+        "char_sculpt.jpg",
+        "ZBrush sculpt"
+      ],
+      [
+        "char_wire.jpg",
+        "Retopology wireframe"
+      ]
+    ]
+  },
+  {
+    "id": "planters",
+    "section": "product",
+    "title": "Planter Line",
+    "summary": "Eight printable planter families designed for my brand Fronda, prepared for 3D printing.",
+    "facts": [
+      [
+        "Type",
+        "Product design"
+      ],
+      [
+        "Output",
+        "Print-ready files"
+      ]
+    ],
+    "images": [
+      [
+        "planter.jpg",
+        "Basalt planter"
+      ]
+    ]
+  },
+  {
+    "id": "wall-art",
+    "section": "product",
+    "title": "Relief Wall Art",
+    "summary": "Sculptural relief wall panels, shown in an interior render.",
+    "facts": [
+      [
+        "Type",
+        "Interior product"
+      ]
+    ],
+    "images": [
+      [
+        "wallart.jpg",
+        "Interior render"
+      ]
+    ]
+  }
+];
+
+export const services: [string, string][] = [
+  [
+    "Hard-surface models",
+    "Vehicles, weapons, props and mechanical parts with clean topology."
+  ],
+  [
+    "Digital sculpts",
+    "Characters, collectibles and ornamental pieces in ZBrush."
+  ],
+  [
+    "Game-ready assets",
+    "Low-poly on budget, UVs, bakes and PBR textures."
+  ],
+  [
+    "Print-ready models",
+    "Watertight models prepared for 3D printing."
+  ]
+];
+
+export const tools = ["ZBrush", "3ds Max", "Maya", "Substance Painter", "Marmoset", "Houdini"];
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const asset = (file: string) => `${base}/assets/${file}`;
+export const section = (id: string) => sections.find(s => s.id === id);
+export const project = (id: string) => projects.find(p => p.id === id);
+export const inSection = (id: string) => projects.filter(p => p.section === id);
+export const two = (n: number) => String(n).padStart(2, "0");
+export const count = (n: number, word = "project") => `${two(n)} ${word}${n === 1 ? "" : "s"}`;

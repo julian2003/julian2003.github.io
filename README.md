@@ -1,0 +1,34 @@
+# Julian Masciarelli — 3D portfolio
+
+Next.js site, exported as static files.
+
+## Run it locally
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Edit content
+
+All text, projects and image lists live in `lib/data.ts`. Images go in `public/assets/`.
+To add a project, add an entry to `projects` with its `section` id and its images; its page is created on the next build.
+
+## Build
+
+```
+npm run build
+```
+
+This writes the finished site to `out/`. The `postbuild` step (`scripts/flatten-prefetch.mjs`) copies Next.js prefetch files to the names the browser requests, so link prefetching works on any static host.
+
+If the site is served from a subfolder (for example a GitHub Pages project site at `/portfolio`), build with `NEXT_PUBLIC_BASE_PATH=/portfolio`.
+Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews show the full image URL.
+
+## Pages
+
+- `/` home: featured F1 build, services, styles, contact
+- `/[section]` one page per style: hard-surface, environments, characters, product
+- `/[section]/[project]` one page per project, e.g. `/hard-surface/f1`
