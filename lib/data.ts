@@ -1,6 +1,6 @@
 // Portfolio content: sections, projects and services.
 export type Section = { id: string; name: string; blurb: string; cover: string };
-export type Project = { id: string; section: string; title: string; summary: string; facts: [string, string][]; images: [string, string][] };
+export type Project = { id: string; section: string; title: string; summary: string; facts: [string, string][]; images: [string, string][]; portrait?: boolean };
 
 export const site = {
   "name": "Julian Masciarelli",
@@ -33,7 +33,7 @@ export const sections: Section[] = [
     "id": "product",
     "name": "Product",
     "blurb": "Printable products and interior renders.",
-    "cover": "planter.jpg"
+    "cover": "planter-cover.jpg"
   }
 ];
 
@@ -378,7 +378,7 @@ export const projects: Project[] = [
     "id": "planters",
     "section": "product",
     "title": "Planter Line",
-    "summary": "Eight printable planter families designed for my brand Fronda, prepared for 3D printing.",
+    "summary": "Eight printable planter families designed for my brand Fronda, prepared for 3D printing. The planters are my renders; the plants and scenes around them were made with AI.",
     "facts": [
       [
         "Type",
@@ -387,12 +387,45 @@ export const projects: Project[] = [
       [
         "Output",
         "Print-ready files"
+      ],
+      [
+        "Scenes",
+        "AI-styled around my renders"
       ]
     ],
+    "portrait": true,
     "images": [
       [
-        "planter.jpg",
-        "Basalt planter"
+        "planter-basalt.jpg",
+        "Basalt with bonsai and moss"
+      ],
+      [
+        "planter-cascade.jpg",
+        "Cascade herb tower"
+      ],
+      [
+        "planter-drift.jpg",
+        "Drift with philodendron"
+      ],
+      [
+        "planter-saddle.jpg",
+        "Saddle with pothos"
+      ],
+      [
+        "planter-scallop.jpg",
+        "Scallop air plant wall"
+      ],
+      [
+        "planter-strata.jpg",
+        "Strata with anthurium"
+      ],
+      [
+        "planter-tendril.jpg",
+        "Tendril with string of pearls"
+      ],
+      [
+        "planter-totem.jpg",
+        "Totem moss pole with monstera"
       ]
     ]
   },

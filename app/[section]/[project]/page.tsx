@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
               <div><dt>Images</dt><dd>{two(p.images.length)}</dd></div>
             </dl>
           </section>
-          <div className="gal">
+          <div className={p.portrait ? "gal tall" : "gal"}>
             {p.images.map(([f, c], k) => (
               <figure id={`v${k + 1}`} key={f}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
