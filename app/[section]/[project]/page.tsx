@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
@@ -37,7 +36,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="wrapx">
           <section className="phead">
             <div>
-              <Link className="up mute" href={`/${s.id}`} style={{ fontSize: 12 }}>{s.name}</Link>
+              <a className="up mute" href={`/${s.id}/`} style={{ fontSize: 12 }}>{s.name}</a>
               <h1 className="d">{p.title}</h1>
               <p>{p.summary}</p>
             </div>
@@ -47,10 +46,10 @@ export default async function ProjectPage({ params }: Props) {
             </dl>
           </section>
           <Gallery images={p.images.map(([f, c]) => [asset(f), thumb(f), c] as [string, string, string])} tall={p.portrait} />
-          <Link className="next cham" href={`/${nx.section}/${nx.id}`}>
+          <a className="next cham" href={`/${nx.section}/${nx.id}/`}>
             <span className="up" style={{ fontSize: 12 }}>{nxLabel}</span>
             <span className="d">{nx.title}</span>
-          </Link>
+          </a>
         </div>
       </main>
     </>

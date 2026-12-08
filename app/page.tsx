@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "@/components/Header";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Arrow, serviceIcons } from "@/components/icons";
@@ -32,7 +31,7 @@ export default function Home() {
                 { name: "Clay", src: asset("f1_clay.jpg"), label: `Clay render of the ${f1.title}` },
                 { name: "Wireframe", src: asset("f1_wire.jpg"), label: `Wireframe of the ${f1.title}` },
               ]} />
-              <Link className="ro tr" href="/hard-surface/f1">Featured<br />F1 concept car</Link>
+              <a className="ro tr" href="/hard-surface/f1/">Featured<br />F1 concept car</a>
             </div>
             <div className="info panel">
               <Sec n={1}>Featured build</Sec>
@@ -40,7 +39,7 @@ export default function Home() {
               <p>{f1.summary}</p>
               <dl className="spec">{f1.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               <div className="acts">
-                <Link className="btn vi" href="/hard-surface/f1">See the F1 build <Arrow /></Link>
+                <a className="btn vi" href="/hard-surface/f1/">See the F1 build <Arrow /></a>
                 <a className="btn ghost" href="#styles">Browse by style</a>
               </div>
             </div>
@@ -58,11 +57,11 @@ export default function Home() {
             </div>
             <div className="tiles">
               {sections.map(s => (
-                <Link className="tile" key={s.id} href={`/${s.id}`}>
+                <a className="tile" key={s.id} href={`/${s.id}/`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={thumb(tileCover(s.id, s.cover))} alt="" decoding="async" />
                   <span className="lab"><b>{s.name}</b><small>{count(inSection(s.id).length)}</small></span>
-                </Link>
+                </a>
               ))}
             </div>
           </section>
@@ -81,7 +80,7 @@ export default function Home() {
               <Sec n={5}>Portfolio index</Sec>
               <div className="tower" style={{ marginTop: 16 }}>
                 {ranked.map((s, i) => (
-                  <Link key={s.id} href={`/${s.id}`}><span className="pos">{i + 1}</span><span>{s.name}</span><span className="gapv">{count(inSection(s.id).length)}</span></Link>
+                  <a key={s.id} href={`/${s.id}/`}><span className="pos">{i + 1}</span><span>{s.name}</span><span className="gapv">{count(inSection(s.id).length)}</span></a>
                 ))}
               </div>
               <span className="avail">Taking new projects</span>

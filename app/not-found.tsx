@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "@/components/Header";
 
 export default function NotFound() {
@@ -14,7 +13,7 @@ export default function NotFound() {
               <p>This page doesn&apos;t exist. The work is grouped by style on the home page.</p>
             </div>
           </section>
-          <div style={{ marginTop: 16 }}><Link className="btn vi" href="/">Back to all work</Link></div>
+          <div style={{ marginTop: 16 }}><a className="btn vi" href="/">Back to all work</a></div>
         </div>
       </main>
     </>

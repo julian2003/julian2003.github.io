@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Header from "@/components/Header";
 import { Arrow } from "@/components/icons";
 import { site } from "@/lib/data";
@@ -82,7 +81,7 @@ export default function ResumePage() {
         <div className="wrapx">
           <section className="shead">
             <div>
-              <Link className="up mute" href="/" style={{ fontSize: 12 }}>All work</Link>
+              <a className="up mute" href="/" style={{ fontSize: 12 }}>All work</a>
               <h1 className="d">Resume</h1>
               <p>3D artist focused on hard-surface modeling and digital sculpting. I take a concept from blockout to a finished, textured model: game-ready props, weapons, vehicles and environments, and detailed sculpts ready for 3D printing.</p>
             </div>
@@ -136,7 +135,7 @@ export default function ResumePage() {
                 <h2>Selected projects</h2>
                 <div className="picks">
                   {picks.map(([href, name, line]) => (
-                    <Link key={href} href={`/${href}`}><b>{name} <Arrow /></b><span>{line}</span></Link>
+                    <a key={href} href={`/${href}/`}><b>{name} <Arrow /></b><span>{line}</span></a>
                   ))}
                 </div>
               </section>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { projects, sections, site } from "@/lib/data";
 import { Arrow } from "./icons";
 import Clock from "./Clock";
@@ -20,17 +19,17 @@ export default function Footer() {
         </div>
         <div>
           <h4>Work</h4>
-          {sections.map(s => <Link key={s.id} href={`/${s.id}`}>{s.name}</Link>)}
+          {sections.map(s => <a key={s.id} href={`/${s.id}/`}>{s.name}</a>)}
         </div>
         <div>
           <h4>Featured</h4>
-          {featured.map(([href, label]) => <Link key={href} href={`/${href}`}>{label}</Link>)}
+          {featured.map(([href, label]) => <a key={href} href={`/${href}/`}>{label}</a>)}
         </div>
         <div>
           <h4>Contact</h4>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.artstation}>ArtStation</a>
-          <Link href="/resume">Resume</Link>
+          <a href="/resume/">Resume</a>
         </div>
       </div>
       <div className="timing">
