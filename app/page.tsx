@@ -28,9 +28,9 @@ export default function Home() {
           <section className="hero">
             <div className="stage cham">
               <HeroCanvas views={[
-                { name: "Textured", src: asset("f1_hero.jpg"), label: `Textured render of the ${f1.title}`, backdrop: "light" },
-                { name: "Clay", src: asset("f1_clay.jpg"), label: `Clay render of the ${f1.title}`, backdrop: "dark" },
-                { name: "Wireframe", src: asset("f1_wire.jpg"), label: `Wireframe of the ${f1.title}`, backdrop: "dark" },
+                { name: "Textured", src: asset("f1_hero.jpg"), label: `Textured render of the ${f1.title}` },
+                { name: "Clay", src: asset("f1_clay.jpg"), label: `Clay render of the ${f1.title}` },
+                { name: "Wireframe", src: asset("f1_wire.jpg"), label: `Wireframe of the ${f1.title}` },
               ]} />
               <Link className="ro tr" href="/hard-surface/f1">Featured<br />F1 concept car</Link>
             </div>

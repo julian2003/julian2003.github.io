@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// backdrop: "light" for the studio render (grey floor), "dark" for the viewport renders (flat dark grey).
-export type HeroView = { name: string; src: string; label: string; backdrop: "light" | "dark" };
+export type HeroView = { name: string; src: string; label: string };
 
 // The F1 render resolves left to right out of pixel blocks behind a scan line, like a render pass.
-// The backdrop is keyed out so the car sits on the dot grid. The view buttons switch renders and replay the pass.
+// The view buttons switch renders and replay the pass.
 export default function HeroCanvas({ views }: { views: HeroView[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pctRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const { src, label, backdrop } = views[active];
+  const { src, label } = views[active];
 
   useEffect(() => {
     const cv = canvasRef.current, pct = pctRef.current;
@@ -28,47 +27,25 @@ export default function HeroCanvas({ views }: { views: HeroView[] }) {
       const W = cv.clientWidth, H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
 
+      // The render is shown exactly as rendered (no backdrop removal), fitted whole inside the stage.
+      // Space the render doesn't cover is filled with a blurred, enlarged copy of it, so its own backdrop continues.
       const keyed = document.createElement("canvas");
       keyed.width = W * dpr; keyed.height = H * dpr;
       const k2 = keyed.getContext("2d")!;
-      k2.drawImage(im, 0, 0, keyed.width, keyed.height);
-      try {
-        const d = k2.getImageData(0, 0, keyed.width, keyed.height), a = d.data;
-        const w = keyed.width, h = keyed.height, n = w * h;
-        const bg = (a[0] + a[1] + a[2]) / 3; // top-left pixel is always backdrop
-        // Alpha for a backdrop pixel: the light studio floor fades out as it brightens (shadows stay),
-        // the dark viewport backdrop fades out as it darkens.
-        const alpha = (l: number) => backdrop === "light"
-          ? Math.max(0, Math.min(255, (150 - l) / 50 * 255))
-          : Math.max(0, Math.min(255, (l - bg - 25) / 30 * 255));
-        const isBackdrop = (p: number) => {
-          const k = p * 4, r = a[k], g = a[k + 1], b = a[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-          const sat = mx ? (mx - mn) / mx : 0;
-          return sat < (backdrop === "light" ? .14 : .2) && alpha((r + g + b) / 3) < 250;
-        };
-        // Flood-fill from the image border so only backdrop connected to the edges is removed.
-        // Grey highlights inside the car (reflections, clay faces) are enclosed by the model and stay solid.
-        const seen = new Uint8Array(n), queue = new Int32Array(n);
-        let head = 0, tail = 0;
-        const push = (p: number) => { if (!seen[p] && isBackdrop(p)) { seen[p] = 1; queue[tail++] = p; } };
-        for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
-        for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
-        while (head < tail) {
-          const p = queue[head++], x = p % w;
-          if (x > 0) push(p - 1);
-          if (x < w - 1) push(p + 1);
-          if (p >= w) push(p - w);
-          if (p < n - w) push(p + w);
-        }
-        for (let p = 0; p < n; p++) if (seen[p]) { const k = p * 4; a[k + 3] = alpha((a[k] + a[k + 1] + a[k + 2]) / 3); }
-        k2.putImageData(d, 0, 0);
-      } catch { /* pixel access blocked: keep the plain render */ }
+      const cover = Math.max(keyed.width / im.width, keyed.height / im.height);
+      const sw = keyed.width / cover, sh = keyed.height / cover;
+      k2.filter = "blur(24px)";
+      k2.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, -40, -40, keyed.width + 80, keyed.height + 80);
+      k2.filter = "none";
+      const fit = Math.min(keyed.width / im.width, keyed.height / im.height);
+      const fw = im.width * fit, fh = im.height * fit;
+      k2.drawImage(im, (keyed.width - fw) / 2, (keyed.height - fh) / 2, fw, fh);
 
       const cell = Math.max(8, Math.round(W / 64)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
       const sm = document.createElement("canvas"); sm.width = cols; sm.height = rows;
       const sx = sm.getContext("2d")!; sx.drawImage(keyed, 0, 0, cols, rows);
       let px: Uint8ClampedArray;
-      try { px = sx.getImageData(0, 0, cols, rows).data; } catch { ctx.drawImage(im, 0, 0, W, H); return; }
+      try { px = sx.getImageData(0, 0, cols, rows).data; } catch { ctx.drawImage(keyed, 0, 0, W, H); return; }
       const jitter = Array.from({ length: cols * rows }, () => Math.random() * .12);
 
       const draw = (f: number) => { // f = sweep position, 0..1.15
@@ -100,7 +77,7 @@ export default function HeroCanvas({ views }: { views: HeroView[] }) {
       }, 300);
     };
     return () => { cancelled = true; cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [src, backdrop]);
+  }, [src]);
 
   return (
     <>
