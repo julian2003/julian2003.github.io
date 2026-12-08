@@ -131,6 +131,68 @@ export const projects: Project[] = [
     ]
   },
   {
+    "id": "soda-pistol",
+    "section": "hard-surface",
+    "title": "Soda Pistol",
+    "summary": "A stylized pistol built around a soda can magazine, with a suppressor barrel and grip panels. Modeled and textured, then rendered with toon shading and outlines in several color moods and colorways.",
+    "facts": [
+      [
+        "Type",
+        "Stylized prop"
+      ],
+      [
+        "Software",
+        "Maya, Cinema 4D"
+      ],
+      [
+        "Shading",
+        "Toon, with outlines"
+      ]
+    ],
+    "images": [
+      [
+        "soda_textured_toon1.jpg",
+        "Final render"
+      ],
+      [
+        "soda_textured_toon3.jpg",
+        "Three-quarter view"
+      ],
+      [
+        "soda_textured_toon2.jpg",
+        "Side view"
+      ],
+      [
+        "soda_textured_toon5.jpg",
+        "Magenta mood"
+      ],
+      [
+        "soda_textured_toon6.jpg",
+        "Blue mood"
+      ],
+      [
+        "soda_textured_toon8.jpg",
+        "Teal mood"
+      ],
+      [
+        "soda_textured_toon10.jpg",
+        "Night mood"
+      ],
+      [
+        "soda_toon1.jpg",
+        "Colorway, steel and blue"
+      ],
+      [
+        "soda_toon2.jpg",
+        "Colorway, rust"
+      ],
+      [
+        "soda_toon3.jpg",
+        "Colorway, lime and navy"
+      ]
+    ]
+  },
+  {
     "id": "rifle",
     "section": "hard-surface",
     "title": "Hard-surface Rifle",
