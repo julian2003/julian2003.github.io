@@ -243,6 +243,10 @@ export const projects: Project[] = [
         "Final render"
       ],
       [
+        "bar_wide2.jpg",
+        "Final render, second angle"
+      ],
+      [
         "bar_a.jpg",
         "Overview"
       ],
@@ -273,6 +277,22 @@ export const projects: Project[] = [
       [
         "bar_prop.jpg",
         "Coffee grinder prop"
+      ],
+      [
+        "bar_moka.jpg",
+        "Moka pot prop"
+      ],
+      [
+        "bar_fridge.jpg",
+        "Retro fridge prop"
+      ],
+      [
+        "bar_stools.jpg",
+        "Bar stools"
+      ],
+      [
+        "bar_corner.jpg",
+        "Bar corner, clay"
       ]
     ]
   },
@@ -299,6 +319,18 @@ export const projects: Project[] = [
       [
         "house2.jpg",
         "Wireframe"
+      ],
+      [
+        "house_full.jpg",
+        "Full view with tower, clay"
+      ],
+      [
+        "house_full_wire.jpg",
+        "Full view, wireframe"
+      ],
+      [
+        "house_boat.jpg",
+        "Rowboat prop"
       ]
     ]
   },
