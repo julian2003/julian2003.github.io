@@ -33,7 +33,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews show the full im
 npm run deploy
 ```
 
-Builds the site and pushes `out/` to the `gh-pages` branch. GitHub Pages serves that branch at https://julian2003.github.io/ (repo Settings > Pages > Deploy from a branch: gh-pages, root). Run it from your own terminal so git can use your GitHub sign-in. The site updates about a minute later.
+Builds the site and pushes `out/` to the `gh-pages` branch. GitHub Pages serves that branch at https://julian2003.github.io/ (repo Settings > Pages > Deploy from a branch: gh-pages, root). Run it from your own terminal so git can use your GitHub sign-in (in PowerShell, type `npm.cmd run deploy` if `npm` is blocked by the script policy). The site updates about a minute later.
 
 ## Pages
 
