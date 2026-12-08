@@ -147,7 +147,7 @@ export const projects: Project[] = [
     ],
     "images": [
       [
-        "rifle.jpg",
+        "rifle_shaded.jpg",
         "Shaded"
       ],
       [
