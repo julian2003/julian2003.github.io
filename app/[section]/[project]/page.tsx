@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
 import { asset, inSection, project, projects, section, sections, two } from "@/lib/data";
 
@@ -45,15 +46,7 @@ export default async function ProjectPage({ params }: Props) {
               <div><dt>Images</dt><dd>{two(p.images.length)}</dd></div>
             </dl>
           </section>
-          <div className={p.portrait ? "gal tall" : "gal"}>
-            {p.images.map(([f, c], k) => (
-              <figure id={`v${k + 1}`} key={f}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(f)} alt={c} loading={k === 0 ? "eager" : "lazy"} />
-                <figcaption><span>{c}</span><span className="mute">{two(k + 1)} / {two(p.images.length)}</span></figcaption>
-              </figure>
-            ))}
-          </div>
+          <Gallery images={p.images.map(([f, c]) => [asset(f), c] as [string, string])} tall={p.portrait} />
           <Link className="next cham" href={`/${nx.section}/${nx.id}`}>
             <span className="up" style={{ fontSize: 12 }}>{nxLabel}</span>
             <span className="d">{nx.title}</span>
