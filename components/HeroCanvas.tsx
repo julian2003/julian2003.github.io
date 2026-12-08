@@ -34,13 +34,33 @@ export default function HeroCanvas({ views }: { views: HeroView[] }) {
       k2.drawImage(im, 0, 0, keyed.width, keyed.height);
       try {
         const d = k2.getImageData(0, 0, keyed.width, keyed.height), a = d.data;
+        const w = keyed.width, h = keyed.height, n = w * h;
         const bg = (a[0] + a[1] + a[2]) / 3; // top-left pixel is always backdrop
-        for (let k = 0; k < a.length; k += 4) {
-          const r = a[k], g = a[k + 1], b = a[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-          const sat = mx ? (mx - mn) / mx : 0, l = (r + g + b) / 3;
-          if (backdrop === "light") { if (sat < .14 && l < 214) a[k + 3] = Math.max(0, Math.min(255, (168 - l) / 46 * 255)); }
-          else if (sat < .2) a[k + 3] = Math.max(0, Math.min(255, (l - bg - 25) / 30 * 255));
+        // Alpha for a backdrop pixel: the light studio floor fades out as it brightens (shadows stay),
+        // the dark viewport backdrop fades out as it darkens.
+        const alpha = (l: number) => backdrop === "light"
+          ? Math.max(0, Math.min(255, (150 - l) / 50 * 255))
+          : Math.max(0, Math.min(255, (l - bg - 25) / 30 * 255));
+        const isBackdrop = (p: number) => {
+          const k = p * 4, r = a[k], g = a[k + 1], b = a[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          const sat = mx ? (mx - mn) / mx : 0;
+          return sat < (backdrop === "light" ? .14 : .2) && alpha((r + g + b) / 3) < 250;
+        };
+        // Flood-fill from the image border so only backdrop connected to the edges is removed.
+        // Grey highlights inside the car (reflections, clay faces) are enclosed by the model and stay solid.
+        const seen = new Uint8Array(n), queue = new Int32Array(n);
+        let head = 0, tail = 0;
+        const push = (p: number) => { if (!seen[p] && isBackdrop(p)) { seen[p] = 1; queue[tail++] = p; } };
+        for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+        for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+        while (head < tail) {
+          const p = queue[head++], x = p % w;
+          if (x > 0) push(p - 1);
+          if (x < w - 1) push(p + 1);
+          if (p >= w) push(p - w);
+          if (p < n - w) push(p + w);
         }
+        for (let p = 0; p < n; p++) if (seen[p]) { const k = p * 4; a[k + 3] = alpha((a[k] + a[k + 1] + a[k + 2]) / 3); }
         k2.putImageData(d, 0, 0);
       } catch { /* pixel access blocked: keep the plain render */ }
 
