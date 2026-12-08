@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postbuild": "node scripts/flatten-prefetch.mjs"
+    "postbuild": "node scripts/flatten-prefetch.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

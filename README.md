@@ -27,6 +27,14 @@ This writes the finished site to `out/`. The `postbuild` step (`scripts/flatten-
 If the site is served from a subfolder (for example a GitHub Pages project site at `/portfolio`), build with `NEXT_PUBLIC_BASE_PATH=/portfolio`.
 Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews show the full image URL.
 
+## Publish
+
+```
+npm run deploy
+```
+
+Builds the site and pushes `out/` to the `gh-pages` branch. GitHub Pages serves that branch at https://julian2003.github.io/ (repo Settings > Pages > Deploy from a branch: gh-pages, root). Run it from your own terminal so git can use your GitHub sign-in. The site updates about a minute later.
+
 ## Pages
 
 - `/` home: featured F1 build, services, styles, contact
