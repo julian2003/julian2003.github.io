@@ -2,6 +2,7 @@ import Link from "next/link";
 import { sections, site } from "@/lib/data";
 import { Arrow } from "./icons";
 import Clock from "./Clock";
+import LogoMark from "./LogoMark";
 
 // `current` is the style the page belongs to, so its tab is underlined.
 export default function Header({ current }: { current?: string }) {
@@ -9,7 +10,7 @@ export default function Header({ current }: { current?: string }) {
     <header className="top">
       <div className="wrapx">
         <Link className="logo" href="/">
-          <span className="m"><span>JM</span></span>Masciarelli
+          <LogoMark />Masciarelli
         </Link>
         <nav aria-label="Styles">
           {sections.map(s => (
