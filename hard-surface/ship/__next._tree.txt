@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/1y6p7i9p4oeeg.css","style"]
+:HL["/_next/static/media/0d3323de857e1fce-s.p.38hmww4cj4vme.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/86fd170c8543a779-s.p.2yee423r7ahpo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"project","t":"d","k":"ship","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"section","t":"d","k":"hard-surface","s":["resume"]},"h":96,"c":"$Q2"}]]
+0:{"b":"t9M30CoK-5mQLwzeaYl8q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
