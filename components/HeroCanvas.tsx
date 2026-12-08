@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// backdrop: "light" for the studio render (grey floor), "dark" for the viewport renders (flat dark grey).
+export type HeroView = { name: string; src: string; label: string; backdrop: "light" | "dark" };
 
 // The F1 render resolves left to right out of pixel blocks behind a scan line, like a render pass.
-// The grey studio backdrop is keyed out so the car sits on the dot grid.
-export default function HeroCanvas({ src, label }: { src: string; label: string }) {
+// The backdrop is keyed out so the car sits on the dot grid. The view buttons switch renders and replay the pass.
+export default function HeroCanvas({ views }: { views: HeroView[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pctRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const { src, label, backdrop } = views[active];
 
   useEffect(() => {
     const cv = canvasRef.current, pct = pctRef.current;
@@ -29,10 +34,12 @@ export default function HeroCanvas({ src, label }: { src: string; label: string 
       k2.drawImage(im, 0, 0, keyed.width, keyed.height);
       try {
         const d = k2.getImageData(0, 0, keyed.width, keyed.height), a = d.data;
+        const bg = (a[0] + a[1] + a[2]) / 3; // top-left pixel is always backdrop
         for (let k = 0; k < a.length; k += 4) {
           const r = a[k], g = a[k + 1], b = a[k + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
           const sat = mx ? (mx - mn) / mx : 0, l = (r + g + b) / 3;
-          if (sat < .14 && l < 214) a[k + 3] = Math.max(0, Math.min(255, (168 - l) / 46 * 255));
+          if (backdrop === "light") { if (sat < .14 && l < 214) a[k + 3] = Math.max(0, Math.min(255, (168 - l) / 46 * 255)); }
+          else if (sat < .2) a[k + 3] = Math.max(0, Math.min(255, (l - bg - 25) / 30 * 255));
         }
         k2.putImageData(d, 0, 0);
       } catch { /* pixel access blocked: keep the plain render */ }
@@ -73,12 +80,17 @@ export default function HeroCanvas({ src, label }: { src: string; label: string 
       }, 300);
     };
     return () => { cancelled = true; cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [src]);
+  }, [src, backdrop]);
 
   return (
     <>
       <canvas ref={canvasRef} role="img" aria-label={label} />
       <div className="ro tl pass">Render pass <b ref={pctRef}>000</b>%</div>
+      <div className="ro bl" role="group" aria-label="Render view">
+        {views.map((v, i) => (
+          <button key={v.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{v.name}</button>
+        ))}
+      </div>
     </>
   );
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Arrow, serviceIcons } from "@/components/icons";
-import { asset, count, inSection, project, projects, sections, services, site, tools, two } from "@/lib/data";
+import { asset, count, inSection, project, projects, sections, services, site, tools } from "@/lib/data";
 
 const Sec = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <span className="sec"><i>S{n}</i>{children}</span>
@@ -26,12 +26,14 @@ export default function Home() {
           </section>
 
           <section className="hero">
-            <Link className="stage cham" href="/hard-surface/f1" aria-label={`Open the ${f1.title}`}>
-              <HeroCanvas src={asset("f1_hero.jpg")} label={`${f1.images[0][1]} of the ${f1.title}`} />
-              <div className="ro tr">Featured<br />F1 concept car</div>
-              <div className="ro bl"><span>Textured</span><span className="off">Clay</span><span className="off">Wireframe</span></div>
-              <div className="ro br">{two(f1.images.length)} views</div>
-            </Link>
+            <div className="stage cham">
+              <HeroCanvas views={[
+                { name: "Textured", src: asset("f1_hero.jpg"), label: `Textured render of the ${f1.title}`, backdrop: "light" },
+                { name: "Clay", src: asset("f1_clay.jpg"), label: `Clay render of the ${f1.title}`, backdrop: "dark" },
+                { name: "Wireframe", src: asset("f1_wire.jpg"), label: `Wireframe of the ${f1.title}`, backdrop: "dark" },
+              ]} />
+              <Link className="ro tr" href="/hard-surface/f1">Featured<br />F1 concept car</Link>
+            </div>
             <div className="info panel">
               <Sec n={1}>Featured build</Sec>
               <h2 className="d">{f1.title}</h2>
