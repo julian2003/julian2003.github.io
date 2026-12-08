@@ -23,7 +23,7 @@ export default function HeroCanvas({ views }: { views: HeroView[] }) {
       if (cancelled) return;
       const ctx = cv.getContext("2d");
       if (!ctx) return;
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       const W = cv.clientWidth, H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
 

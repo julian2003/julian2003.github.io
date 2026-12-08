@@ -566,6 +566,8 @@ export const tools = ["ZBrush", "3ds Max", "Maya", "Substance Painter", "Marmose
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (file: string) => `${base}/assets/${file}`;
+// 1000 px preview copy (public/assets/t), for grids and cards; the full file is kept for the enlarged view.
+export const thumb = (file: string) => `${base}/assets/t/${file}`;
 export const section = (id: string) => sections.find(s => s.id === id);
 export const project = (id: string) => projects.find(p => p.id === id);
 export const inSection = (id: string) => projects.filter(p => p.section === id);

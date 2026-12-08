@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
-import { asset, inSection, project, projects, section, sections, two } from "@/lib/data";
+import { asset, inSection, project, projects, section, sections, thumb, two } from "@/lib/data";
 
 type Props = { params: Promise<{ section: string; project: string }> };
 
@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: Props) {
               <div><dt>Images</dt><dd>{two(p.images.length)}</dd></div>
             </dl>
           </section>
-          <Gallery images={p.images.map(([f, c]) => [asset(f), c] as [string, string])} tall={p.portrait} />
+          <Gallery images={p.images.map(([f, c]) => [asset(f), thumb(f), c] as [string, string, string])} tall={p.portrait} />
           <Link className="next cham" href={`/${nx.section}/${nx.id}`}>
             <span className="up" style={{ fontSize: 12 }}>{nxLabel}</span>
             <span className="d">{nx.title}</span>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
-import { asset, count, inSection, section, sections, two } from "@/lib/data";
+import { count, inSection, section, sections, thumb, two } from "@/lib/data";
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -42,7 +42,7 @@ export default async function SectionPage({ params }: Props) {
               <Link className="pcard cham" key={p.id} href={`/${s.id}/${p.id}`}>
                 <div className="img">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(p.images[0][0])} alt={p.images[0][1]} />
+                  <img src={thumb(p.images[0][0])} alt={p.images[0][1]} decoding="async" />
                 </div>
                 <div className="txt">
                   <span className="up mute" style={{ fontSize: 11 }}>{count(p.images.length, "image")}</span>

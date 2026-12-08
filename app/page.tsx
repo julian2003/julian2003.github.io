@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import HeroCanvas from "@/components/HeroCanvas";
 import { Arrow, serviceIcons } from "@/components/icons";
-import { asset, count, inSection, project, projects, sections, services, site, tools } from "@/lib/data";
+import { asset, count, inSection, project, thumb, projects, sections, services, site, tools } from "@/lib/data";
 
 const Sec = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <span className="sec"><i>S{n}</i>{children}</span>
@@ -60,7 +60,7 @@ export default function Home() {
               {sections.map(s => (
                 <Link className="tile" key={s.id} href={`/${s.id}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(tileCover(s.id, s.cover))} alt="" />
+                  <img src={thumb(tileCover(s.id, s.cover))} alt="" decoding="async" />
                   <span className="lab"><b>{s.name}</b><small>{count(inSection(s.id).length)}</small></span>
                 </Link>
               ))}
