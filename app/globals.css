@@ -217,3 +217,46 @@ footer { margin-top: 30px; background: var(--ink); color: #B9BDC7; }
 }
 .plist > .pcard:only-child { grid-column: 1 / -1; grid-template-columns: 1.6fr 1fr; }
 @media (max-width: 620px) { .plist > .pcard:only-child { grid-template-columns: 1fr; } }
+
+/* resume page */
+.racts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.cv { display: grid; grid-template-columns: 320px 1fr; gap: 12px; margin-top: 12px; align-items: start; }
+.cv h2 { font-family: var(--font-archivo); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 18px; line-height: 1; margin-bottom: 14px; }
+.cv aside { padding: 22px; position: sticky; top: 66px; }
+.cv aside h2:not(:first-child) { margin-top: 24px; }
+.cv dl > div { margin-bottom: 8px; }
+.cv dt { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); }
+.cv dd { margin-bottom: 8px; }
+.cv dl > div dd { margin-bottom: 0; }
+.cv dd a { color: var(--violet); }
+.cvmain { display: grid; gap: 12px; }
+.cvmain > section { padding: 22px; }
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.svc b, .picks b { display: block; font-weight: 500; }
+.svc span, .picks span { color: var(--mute); }
+.jobs { list-style: none; }
+.jobs > li { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); }
+.jobs > li:last-child { padding-bottom: 0; }
+.jobs > li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; background: var(--ink); }
+.jobs > li:first-child::before { background: var(--orange); }
+.jh { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.jh b { font-weight: 500; font-size: 15px; }
+.jh span { font-size: 12px; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.org { color: var(--violet); font-size: 12.5px; margin: 2px 0 6px; }
+.jobs ul { padding-left: 16px; }
+.jobs ul li::marker { color: var(--orange); }
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.picks a { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+.picks a svg { width: 12px; height: 12px; vertical-align: -1px; transition: transform .2s; }
+.picks a:hover b { color: var(--violet); }
+.picks a:hover svg { transform: translateX(3px); }
+@media (max-width: 900px) {
+  .cv { grid-template-columns: 1fr; }
+  .cv aside { position: static; }
+}
+@media (max-width: 620px) {
+  .svc, .picks { grid-template-columns: 1fr; }
+  .jh { flex-direction: column; gap: 0; }
+  .shead { grid-template-columns: 1fr; }
+  .racts { justify-content: flex-start; }
+}

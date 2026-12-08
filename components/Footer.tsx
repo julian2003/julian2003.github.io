@@ -30,6 +30,7 @@ export default function Footer() {
           <h4>Contact</h4>
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.artstation}>ArtStation</a>
+          <Link href="/resume">Resume</Link>
         </div>
       </div>
       <div className="timing">

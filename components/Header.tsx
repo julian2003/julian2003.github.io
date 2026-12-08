@@ -18,6 +18,7 @@ export default function Header({ current }: { current?: string }) {
               {s.name}
             </Link>
           ))}
+          <Link href="/resume" className={current === "resume" ? "on" : undefined} aria-current={current === "resume" ? "page" : undefined}>Resume</Link>
         </nav>
         <span className="clock">GDL <Clock /></span>
         <a className="btn or" href={`mailto:${site.email}`}>Email me <Arrow /></a>
