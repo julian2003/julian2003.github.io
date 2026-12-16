@@ -7,11 +7,12 @@ const Sec = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <span className="sec"><i>S{n}</i>{children}</span>
 );
 
-// The hard-surface tile shows the dropship so the F1 doesn't appear twice on the page.
-const tileCover = (id: string, cover: string) => (id === "hard-surface" ? "ship.jpg" : cover);
+// The environments tile shows the house so the Cuban bar (the featured piece) doesn't appear twice on the page.
+const tileCover = (id: string, cover: string) => (id === "environments" ? "house.jpg" : cover);
 
 export default function Home() {
-  const f1 = project("f1")!;
+  const lead = project("cuban-bar")!;
+  const leadHref = `/${lead.section}/${lead.id}/`;
   const ranked = [...sections].sort((a, b) => inSection(b.id).length - inSection(a.id).length);
 
   return (
@@ -27,19 +28,19 @@ export default function Home() {
           <section className="hero">
             <div className="stage cham">
               <HeroCanvas views={[
-                { name: "Textured", src: asset("f1_hero.jpg"), label: `Textured render of the ${f1.title}` },
-                { name: "Clay", src: asset("f1_clay.jpg"), label: `Clay render of the ${f1.title}` },
-                { name: "Wireframe", src: asset("f1_wire.jpg"), label: `Wireframe of the ${f1.title}` },
+                { name: "Final", src: asset("bar_wide.jpg"), label: `Final render of the ${lead.title}` },
+                { name: "Lighting", src: asset("bar_light.jpg"), label: `Lighting pass of the ${lead.title}` },
+                { name: "Clay", src: asset("bar_c.jpg"), label: `Clay render of the ${lead.title}` },
               ]} />
-              <a className="ro tr" href="/hard-surface/f1/">Featured<br />F1 concept car</a>
+              <a className="ro tr" href={leadHref}>Featured<br />{lead.title}</a>
             </div>
             <div className="info panel">
-              <Sec n={1}>Featured build</Sec>
-              <h2 className="d">{f1.title}</h2>
-              <p>{f1.summary}</p>
-              <dl className="spec">{f1.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <Sec n={1}>Featured environment</Sec>
+              <h2 className="d">{lead.title}</h2>
+              <p>{lead.summary}</p>
+              <dl className="spec">{lead.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               <div className="acts">
-                <a className="btn vi" href="/hard-surface/f1/">See the F1 build <Arrow /></a>
+                <a className="btn vi" href={leadHref}>See the bar <Arrow /></a>
                 <a className="btn ghost" href="#styles">Browse by style</a>
               </div>
             </div>

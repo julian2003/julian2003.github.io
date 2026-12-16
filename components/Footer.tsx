@@ -3,8 +3,8 @@ import { Arrow } from "./icons";
 import Clock from "./Clock";
 
 const featured: [string, string][] = [
-  ["hard-surface/f1", "Formula 1 car"],
   ["environments/cuban-bar", "Cuban bar"],
+  ["hard-surface/f1", "Formula 1 car"],
   ["characters/winged-warrior", "Winged warrior"],
   ["hard-surface/razorwing", "XS Razorwing"],
 ];

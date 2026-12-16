@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 export type HeroView = { name: string; src: string; label: string };
 
-// The F1 render resolves left to right out of pixel blocks behind a scan line, like a render pass.
+// The featured render resolves left to right out of pixel blocks behind a scan line, like a render pass.
 // The view buttons switch renders and replay the pass.
 export default function HeroCanvas({ views }: { views: HeroView[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

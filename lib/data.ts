@@ -12,16 +12,16 @@ export const site = {
 
 export const sections: Section[] = [
   {
-    "id": "hard-surface",
-    "name": "Hard-surface",
-    "blurb": "Cars, aircraft, weapons and machines, modeled with clean topology.",
-    "cover": "f1_side.jpg"
-  },
-  {
     "id": "environments",
     "name": "Environments",
     "blurb": "Stylized interiors, buildings and street props, built prop by prop.",
     "cover": "bar_wide.jpg"
+  },
+  {
+    "id": "hard-surface",
+    "name": "Hard-surface",
+    "blurb": "Cars, aircraft, weapons and machines, modeled with clean topology.",
+    "cover": "f1_side.jpg"
   },
   {
     "id": "characters",
@@ -617,6 +617,10 @@ export const projects: Project[] = [
 
 export const services: [string, string][] = [
   [
+    "Game environments",
+    "Interiors, buildings and props, textured, lit and set up in Unreal Engine."
+  ],
+  [
     "Hard-surface models",
     "Vehicles, weapons, props and mechanical parts with clean topology."
   ],
@@ -627,14 +631,10 @@ export const services: [string, string][] = [
   [
     "Game-ready assets",
     "Low-poly on budget, UVs, bakes and PBR textures."
-  ],
-  [
-    "Print-ready models",
-    "Watertight models prepared for 3D printing."
   ]
 ];
 
-export const tools = ["ZBrush", "3ds Max", "Maya", "Substance Painter", "Marmoset", "Houdini"];
+export const tools = ["3ds Max", "Maya", "Substance Painter", "Unreal Engine", "ZBrush", "Houdini"];
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (file: string) => `${base}/assets/${file}`;
