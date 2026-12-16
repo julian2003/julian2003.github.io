@@ -131,6 +131,78 @@ export const projects: Project[] = [
     ]
   },
   {
+    "id": "speed-racer",
+    "section": "hard-surface",
+    "title": "Speed Racer",
+    "summary": "A sci-fi racing fighter with twin turbine nacelles, swept wings and panel-lined hull, modeled in Maya. Shown in clay, then parked in a hangar environment I built and lit in Houdini for the ship renders.",
+    "facts": [
+      [
+        "Type",
+        "Sci-fi ship + environment"
+      ],
+      [
+        "Software",
+        "Maya, Plasticity, Houdini"
+      ],
+      [
+        "Render",
+        "Karma"
+      ]
+    ],
+    "images": [
+      [
+        "speedracer_hangar.jpg",
+        "Hangar render, night lighting"
+      ],
+      [
+        "speedracer_hangar2.jpg",
+        "Hangar render, day lighting"
+      ],
+      [
+        "speedracer_clay1.jpg",
+        "Clay, front three-quarter"
+      ],
+      [
+        "speedracer_clay2.jpg",
+        "Clay, rear"
+      ],
+      [
+        "speedracer_clay3.jpg",
+        "Clay, top"
+      ]
+    ]
+  },
+  {
+    "id": "sci-fi-pistol",
+    "section": "hard-surface",
+    "title": "Sci-fi Pistol",
+    "summary": "A sci-fi pistol with a long barrel shroud, rail sight and textured grip panels. Modeled as solids in Plasticity and textured in Substance Painter.",
+    "facts": [
+      [
+        "Type",
+        "Hard-surface weapon"
+      ],
+      [
+        "Software",
+        "Plasticity, Substance Painter"
+      ]
+    ],
+    "images": [
+      [
+        "pistol_1.jpg",
+        "Final render, left side"
+      ],
+      [
+        "pistol_2.jpg",
+        "Three-quarter view"
+      ],
+      [
+        "pistol_3.jpg",
+        "Right side"
+      ]
+    ]
+  },
+  {
     "id": "soda-pistol",
     "section": "hard-surface",
     "title": "Soda Pistol",
