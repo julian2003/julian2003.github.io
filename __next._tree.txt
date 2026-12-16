@@ -1,0 +1,10 @@
+:HL["/_next/static/chunks/1y6p7i9p4oeeg.css","style"]
+:HL["/_next/static/media/0d3323de857e1fce-s.p.38hmww4cj4vme.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/86fd170c8543a779-s.p.2yee423r7ahpo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/assets/t/house.jpg","image"]
+:HL["/assets/t/f1_side.jpg","image"]
+:HL["/assets/t/char_face.jpg","image"]
+:HL["/assets/t/planter-cover.jpg","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"-J0J8mNZaZRWHTUZ2EOSN","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
